@@ -27,7 +27,7 @@ export const nav = {
 
 export const hero = {
   headline:
-    "Send your players a link. Get a one-page report of where they got stuck, with timestamps into the video.",
+    "Send your players a link. Get a one-page report of where they got stuck, with the video moments to prove it.",
   subline:
     "ptest records playtest sessions in the browser and turns them into a report within 24 hours of the last session. You bring the players.",
   cta: "Request a free pilot",
