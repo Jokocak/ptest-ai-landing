@@ -1,6 +1,6 @@
 # ptest landing page
 
-One-page landing site for ptest (ptest.xyz). React + TypeScript, built with Vite as a static site. No backend.
+One-page landing site for ptest (getptest.com). React + TypeScript, built with Vite as a static site. No backend.
 
 ## Edit the wording
 
@@ -26,7 +26,7 @@ In the Cloudflare dashboard: Workers & Pages → Create → Pages → Connect to
 - Build output directory: `dist`
 - Production branch: `main`
 
-Then add `ptest.xyz` under the project's Custom domains.
+Then add `getptest.com` under the project's Custom domains.
 
 Or from the command line:
 

@@ -11,10 +11,10 @@ export type MarkerKind = "confusion" | "frustration" | "delight" | "quit";
 
 export const site = {
   name: "ptest",
-  domain: "ptest.xyz",
-  url: "https://ptest.xyz",
+  domain: "getptest.com",
+  url: "https://getptest.com",
   // TODO: replace with the real contact address.
-  contactEmail: "hello@ptest.xyz",
+  contactEmail: "hello@getptest.com",
   // Tally form that receives pilot requests.
   formId: "X5eEJj",
   formUrl: "https://tally.so/r/X5eEJj",
