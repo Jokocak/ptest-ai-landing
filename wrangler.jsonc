@@ -1,0 +1,8 @@
+{
+  // Cloudflare deploy config: serves the built static site in dist/.
+  "name": "ptest-ai-landing",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

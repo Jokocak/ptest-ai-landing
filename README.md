@@ -17,22 +17,23 @@ npm run build     # type-checks, then writes the static site to dist/
 npm run preview   # serves dist/
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
 
-In the Cloudflare dashboard: Workers & Pages → Create → Pages → Connect to Git, pick this repository, then:
+The site deploys as a Cloudflare Worker that serves the static files in `dist/`. `wrangler.jsonc` holds the config.
 
-- Framework preset: Vite
+In the Cloudflare dashboard: Workers & Pages → Create → import this repository, then:
+
+- Project name: `ptest-ai-landing` (must match `name` in `wrangler.jsonc`)
 - Build command: `npm run build`
-- Build output directory: `dist`
-- Production branch: `main`
+- Deploy command: `npx wrangler deploy`
 
-Then add `getptest.com` under the project's Custom domains.
+Every push to `main` then builds and deploys. Add `getptest.com` under the project's Settings → Domains & Routes.
 
 Or from the command line:
 
 ```
 npm run build
-npx wrangler pages deploy dist --project-name ptest-landing
+npx wrangler deploy
 ```
 
 ## Pilot request form
