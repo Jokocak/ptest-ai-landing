@@ -296,6 +296,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
+            <p className="muted pilot__note">{pilot.sessionNote}</p>
             <div className="pilot__price">
               <div>
                 <h3>{pilot.priceHeading}</h3>

@@ -558,7 +558,10 @@ mark {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  margin-block: 1.4rem;
+  margin-block: 1.4rem 1rem;
+}
+.pilot__note {
+  margin-bottom: 1.4rem;
 }
 .pilot__items strong {
   display: block;

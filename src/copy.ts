@@ -174,6 +174,7 @@ export const pilot = {
     { big: "24 h", label: "from last session to report" },
     { big: "30 days", label: "after the report, raw video is deleted" },
   ],
+  sessionNote: "One session is one tester's recording.",
   priceHeading: "After the pilot",
   price: "$149",
   pricePeriod: "per month",
