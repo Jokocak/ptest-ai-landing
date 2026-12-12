@@ -20,8 +20,19 @@ declare global {
   }
 }
 
-function Mascot({ pose, alt, eager }: { pose: "waving" | "standing"; alt: string; eager?: boolean }) {
-  const size = pose === "waving" ? { width: 1254, height: 1254 } : { width: 1536, height: 1024 };
+function Mascot({
+  pose,
+  alt,
+  eager,
+}: {
+  pose: "waving" | "standing";
+  alt: string;
+  eager?: boolean;
+}) {
+  const size =
+    pose === "waving"
+      ? { width: 1254, height: 1254 }
+      : { width: 1536, height: 1024 };
   return (
     <picture>
       <source srcSet={`/mascot/mascot-${pose}.webp`} type="image/webp" />
@@ -40,7 +51,12 @@ function Mascot({ pose, alt, eager }: { pose: "waving" | "standing"; alt: string
 /** The mascot's little "//" tick marks, used as a heading accent. */
 function Ticks() {
   return (
-    <svg className="ticks" viewBox="0 0 44 28" aria-hidden="true" focusable="false">
+    <svg
+      className="ticks"
+      viewBox="0 0 44 28"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M8 22 16 6M24 22 32 6" />
     </svg>
   );
@@ -75,101 +91,113 @@ function ReportPreview() {
           </p>
         </header>
 
-        <section aria-label={report.themesHeading}>
-          <h3 className="report__h">{report.themesHeading}</h3>
-          <ol className="themes">
-            {report.themes.map((t) => (
-              <li key={t.title} className="theme">
-                <p className="theme__title">{t.title}</p>
-                <p className="theme__summary">{t.summary}</p>
-                <ul className="chips" aria-label="Supporting moments">
-                  {t.evidence.map((e) => (
-                    <li key={e} className="chip">
-                      {e}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-label={report.ratingsHeading}>
-          <h3 className="report__h">{report.ratingsHeading}</h3>
-          <dl className="ratings">
-            {report.ratings.map((r) => (
-              <div key={r.label} className="rating">
-                <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="session" aria-label={report.sessionHeading}>
-          <h3 className="report__h">
-            {report.sessionHeading} <span className="report__sub">{report.sessionMeta}</span>
-          </h3>
-          <div className="session__grid">
-            <div>
-              {/* Decorative for screen readers: the marker buttons below do the same job. */}
-              <div className="video" aria-hidden="true">
-                <span className="video__play" />
-                <span className="video__label">{report.videoLabel}</span>
-                <span className="video__time">
-                  {current.at} / {report.sessionLengthLabel}
-                </span>
-                <div className="timeline">
-                  <span className="timeline__played" style={{ width: `${position}%` }} />
-                  {report.markers.map((m, i) => (
-                    <button
-                      key={m.at}
-                      type="button"
-                      tabIndex={-1}
-                      className={`timeline__dot${i === active ? " is-active" : ""}`}
-                      style={{ left: `${(m.seconds / report.sessionLength) * 100}%` }}
-                      onClick={() => setActive(i)}
-                    >
-                      <span className={`marker--${m.kind}`} />
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <h4 className="report__h4">{report.markersHeading}</h4>
-              <p className="markers__hint">{report.markersHint}</p>
-              <ul className="markers">
-                {report.markers.map((m, i) => (
-                  <li key={m.at}>
-                    <button
-                      type="button"
-                      className={`marker${i === active ? " is-active" : ""}`}
-                      aria-pressed={i === active}
-                      onClick={() => setActive(i)}
-                    >
-                      <span className="marker__time">{m.at}</span>
-                      <span className={`marker__kind marker--${m.kind}`}>{markerLabels[m.kind]}</span>
-                      <span className="marker__note">{m.note}</span>
-                    </button>
+        <div className="report__cols">
+          <div className="report__col">
+            <section aria-label={report.themesHeading}>
+              <h3 className="report__h">{report.themesHeading}</h3>
+              <ol className="themes">
+                {report.themes.map((t) => (
+                  <li key={t.title} className="theme">
+                    <p className="theme__title">{t.title}</p>
+                    <p className="theme__summary">{t.summary}</p>
+                    <ul className="chips" aria-label="Supporting moments">
+                      {t.evidence.map((e) => (
+                        <li key={e} className="chip">
+                          {e}
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
-              </ul>
-              <p className="sr-only" aria-live="polite">
-                {report.jumpedTo} {current.at}
-              </p>
-            </div>
-            <div>
-              <h4 className="report__h4">{report.surveyHeading}</h4>
-              <dl className="survey">
-                {report.survey.map((s) => (
-                  <div key={s.q}>
-                    <dt>{s.q}</dt>
-                    <dd>{s.a}</dd>
+              </ol>
+            </section>
+
+            <section aria-label={report.ratingsHeading}>
+              <h3 className="report__h">{report.ratingsHeading}</h3>
+              <dl className="ratings">
+                {report.ratings.map((r) => (
+                  <div key={r.label} className="rating">
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
                   </div>
                 ))}
               </dl>
-            </div>
+            </section>
           </div>
-        </section>
+
+          <section className="session" aria-label={report.sessionHeading}>
+            <h3 className="report__h">
+              {report.sessionHeading}{" "}
+              <span className="report__sub">{report.sessionMeta}</span>
+            </h3>
+            <div className="session__grid">
+              <div>
+                {/* Decorative for screen readers: the marker buttons below do the same job. */}
+                <div className="video" aria-hidden="true">
+                  <span className="video__play" />
+                  <span className="video__label">{report.videoLabel}</span>
+                  <span className="video__time">
+                    {current.at} / {report.sessionLengthLabel}
+                  </span>
+                  <div className="timeline">
+                    <span
+                      className="timeline__played"
+                      style={{ width: `${position}%` }}
+                    />
+                    {report.markers.map((m, i) => (
+                      <button
+                        key={m.at}
+                        type="button"
+                        tabIndex={-1}
+                        className={`timeline__dot${i === active ? " is-active" : ""}`}
+                        style={{
+                          left: `${(m.seconds / report.sessionLength) * 100}%`,
+                        }}
+                        onClick={() => setActive(i)}
+                      >
+                        <span className={`marker--${m.kind}`} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <h4 className="report__h4">{report.markersHeading}</h4>
+                <p className="markers__hint">{report.markersHint}</p>
+                <ul className="markers">
+                  {report.markers.map((m, i) => (
+                    <li key={m.at}>
+                      <button
+                        type="button"
+                        className={`marker${i === active ? " is-active" : ""}`}
+                        aria-pressed={i === active}
+                        onClick={() => setActive(i)}
+                      >
+                        <span className="marker__time">{m.at}</span>
+                        <span className={`marker__kind marker--${m.kind}`}>
+                          {markerLabels[m.kind]}
+                        </span>
+                        <span className="marker__note">{m.note}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="sr-only" aria-live="polite">
+                  {report.jumpedTo} {current.at}
+                </p>
+              </div>
+              <div>
+                <h4 className="report__h4">{report.surveyHeading}</h4>
+                <dl className="survey">
+                  {report.survey.map((s) => (
+                    <div key={s.q}>
+                      <dt>{s.q}</dt>
+                      <dd>{s.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </figure>
   );
@@ -192,14 +220,20 @@ function PilotForm() {
     const script = document.createElement("script");
     script.src = "https://tally.so/widgets/embed.js";
     script.async = true;
-    script.onload = () => (window.Tally ? window.Tally.loadEmbeds() : fallback());
+    script.onload = () =>
+      window.Tally ? window.Tally.loadEmbeds() : fallback();
     script.onerror = fallback;
     document.body.appendChild(script);
   }, [embedSrc]);
 
   return (
     <div className="form-card">
-      <iframe ref={frame} data-tally-src={embedSrc} title={form.iframeTitle} loading="lazy" />
+      <iframe
+        ref={frame}
+        data-tally-src={embedSrc}
+        title={form.iframeTitle}
+        loading="lazy"
+      />
       <p className="form-card__fallback">
         {form.fallback}{" "}
         <a href={site.formUrl} target="_blank" rel="noreferrer">
@@ -349,7 +383,11 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="pilot-form" className="wrap section" aria-labelledby="form-heading">
+        <section
+          id="pilot-form"
+          className="wrap section"
+          aria-labelledby="form-heading"
+        >
           <SectionHeading id="form-heading">{form.heading}</SectionHeading>
           <div className="form">
             <div className="form__side">
@@ -370,7 +408,8 @@ export default function App() {
         <div className="wrap footer__inner">
           <span className="wordmark">{footer.rights}</span>
           <span>
-            {footer.contactLabel}: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            {footer.contactLabel}:{" "}
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </span>
           <a href={site.url}>{site.domain}</a>
         </div>

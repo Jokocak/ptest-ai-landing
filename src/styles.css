@@ -298,6 +298,13 @@ a {
   font-size: 0.95rem;
   line-height: 1.5;
 }
+.report__cols,
+.report__col {
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
+  min-width: 0;
+}
 .report__head {
   display: flex;
   flex-wrap: wrap;
@@ -744,10 +751,35 @@ mark {
   }
 }
 
+@media (min-width: 720px) {
+  .points {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem 2rem;
+  }
+  .points__foot {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 1000px) {
-  .what {
-    grid-template-columns: 1fr 1.7fr;
-    align-items: start;
+  .points {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .report__body {
+    padding: 1.5rem;
+  }
+  .report__cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+  .session {
+    border-top: 0;
+    padding-top: 0;
+    border-left: 2px dashed var(--shade-dark);
+    padding-left: 1.75rem;
+  }
+  .session__grid {
+    grid-template-columns: 1fr;
   }
 }
 
