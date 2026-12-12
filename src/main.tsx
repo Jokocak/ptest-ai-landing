@@ -17,5 +17,5 @@ createRoot(document.getElementById("root")!).render(
 // Touch and keyboard scrolling stay native, and it is off for people who
 // ask their system for reduced motion.
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  new Lenis({ autoRaf: true, lerp: 0.06, anchors: true });
+  new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
 }
