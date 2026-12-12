@@ -29,7 +29,7 @@ The MVP has three users: the studio, the tester and the operator (the founder, w
 | Report page | Studio | One page: themes at the top, then each session's video with clickable markers and survey answers. Opened by a private link. |
 | Survey answers in the report | Studio | Each session shows the tester's survey answers beside its video and markers. A summary of the ratings sits with the themes, and the answers feed the theme analysis. |
 | 24-hour turnaround | Studio | The operator sends the report within a day of the last session. |
-| Non-English commentary | Tester, studio | Testers may speak their own language. The transcript keeps it and the report is written in English. |
+| Non-English commentary | Tester, studio | Testers may speak any language on a short supported list of major languages, starting with Spanish, Portuguese, French, German and Japanese. The report is written in English, and every quote appears in the original language with its English translation beside it, so a studio or tester can spot a bad transcription. |
 
 ## Out of scope
 
@@ -55,7 +55,7 @@ Every component is either already in use for ptest or a pay-per-use service, so 
 | Database | Neon Postgres, existing dev, uat and prod branches | Already set up for ptest. |
 | Video storage | Cloudflare R2, private bucket, presigned multipart upload | No egress fees. Video goes browser to R2 and never passes through the API. |
 | Audio extraction | ffmpeg, called from Go as a command | Standard tool; pulls a small audio file out of each video. |
-| Transcription | Hosted speech-to-text API with timestamps | Pennies per session at pilot volume; no model to run. whisper.cpp on the Oracle box is the fallback if volume grows. |
+| Transcription | Hosted speech-to-text API with timestamps | Pennies per session at pilot volume; no model to run. It detects the spoken language automatically, and the LLM reads the transcript in that language directly, so there is no separate translation step. whisper.cpp on the Oracle box is the fallback if volume grows. |
 | Markers and themes | Hosted LLM API, two prompts kept in text files | Prompts change often during pilots; text files avoid a recompile. |
 | Survey | Tally form, linked from the recorder's finish screen | No survey builder to write. The session id is passed as a hidden field; responses are exported from Tally and loaded when the analysis runs. |
 | Payment | Stripe payment link | No billing code. |
@@ -66,7 +66,7 @@ The analysis runs as a Go command-line tool (`ptest-analyze <study>`) that the o
 
 - Desktop browsers only. Phones cannot share their screen from a web page.
 - Game audio is captured reliably only on Windows with Chrome or Edge when the tester shares the entire screen with system audio. The microphone is always captured.
-- A player who says nothing gives the analysis little to work with, so the recorder shows a think-aloud reminder.
+- A player who says nothing gives the analysis little to work with, so the recorder shows a think-aloud reminder. It also asks testers to wear headphones, because game audio picked up by the microphone lowers transcription accuracy in every language.
 
 ## Data model
 
@@ -78,7 +78,7 @@ Six tables cover the MVP. Video and audio live in R2; Postgres holds only keys a
 | `study` | id, studio\_id, game\_name, link\_token, survey\_url, report\_token, status | `link_token` is the tester link; `report_token` is the private report link. Status: open, analysing, delivered. |
 | `session` | id, study\_id, tester\_label, consent\_at, started\_at, ended\_at, video\_key, upload\_id, status, transcript | One row per tester run. `tester_label` is a nickname the tester types; no account. Status: recording, uploaded, analysed, failed. |
 | `survey_response` | id, session\_id, answers, submitted\_at | `answers` is JSON of question and answer pairs. Loaded from the Tally export and matched by the session id hidden field. |
-| `marker` | id, session\_id, at\_seconds, kind, note, quote | Kind: confusion, frustration, delight, quit. |
+| `marker` | id, session\_id, at\_seconds, kind, note, quote, quote\_en | Kind: confusion, frustration, delight, quit. The quote is stored in the language spoken; quote\_en holds its English translation. |
 | `theme` | id, study\_id, title, summary, evidence | `evidence` is a JSON list of marker ids and survey response ids, so every theme links to its support. |
 
 ## Primary flows
@@ -122,6 +122,7 @@ At pilot scale (5 studios, 10 one-hour sessions each) that is about 25 GB in R2,
 | Marker quality is poor on quiet sessions | The report is the product | Think-aloud reminder; operator reviews every report before sending. |
 | Browser capture drops frames on low-end PCs | Tester's game runs worse while recording | 15 fps cap; tell studios in the pilot brief. |
 | Recording voice and screen is personal data | Consent and deletion obligations | Consent screen, 30-day deletion, private report links. |
+| Transcription is weaker for less common languages, slang and mixed-language speech, and the operator cannot check a language they do not read | A wrong quote in a report costs the studio's trust | Promise only the supported list, not any language. Show each original quote beside its translation. Run one non-English recording through the whole pipeline during the build, before offering the feature to a pilot studio. |
 
 Open questions:
 
