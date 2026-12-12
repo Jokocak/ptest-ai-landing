@@ -210,7 +210,13 @@ export const form = {
   heading: "Request a free pilot",
   intro:
     "Tell us about your studio and your next playtest. Five fields, and we will reply by email.",
-  fields: ["Studio name", "Contact email", "Game link", "Next playtest date", "Expected number of testers"],
+  recapHeading: "The pilot, in short",
+  recap: [
+    "Free for the first 5 studios",
+    "Up to 10 sessions of up to 60 minutes",
+    "Report within 24 hours of the last session",
+    "Raw video deleted 30 days after the report",
+  ],
   iframeTitle: "Pilot request form",
   fallback: "Form not loading?",
   fallbackLink: "Open it in a new tab",

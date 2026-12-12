@@ -392,8 +392,9 @@ export default function App() {
           <div className="form">
             <div className="form__side">
               <p className="lead">{form.intro}</p>
-              <ul className="form__fields">
-                {form.fields.map((f) => (
+              <h3>{form.recapHeading}</h3>
+              <ul className="list list--yes form__recap">
+                {form.recap.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>

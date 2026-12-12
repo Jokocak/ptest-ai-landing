@@ -194,7 +194,7 @@ a {
   width: min(100%, 26rem);
 }
 .mascot--standing {
-  width: min(100%, 20rem);
+  width: min(100%, 26rem);
   margin-top: 1rem;
 }
 
@@ -674,8 +674,9 @@ mark {
   display: grid;
   gap: 1.5rem;
 }
-.form__fields {
-  display: none;
+.form__side {
+  display: flex;
+  flex-direction: column;
 }
 .form__side picture {
   display: none;
@@ -734,17 +735,12 @@ mark {
   }
   .form {
     grid-template-columns: 1fr 1.3fr;
-    align-items: start;
-  }
-  .form__fields {
-    display: grid;
-    gap: 0.3rem;
-    list-style: disc;
-    padding-left: 1.2rem;
-    color: var(--muted);
+    align-items: stretch;
   }
   .form__side picture {
-    display: block;
+    display: grid;
+    place-items: center;
+    flex: 1;
   }
   .section {
     padding-block: 4rem;
