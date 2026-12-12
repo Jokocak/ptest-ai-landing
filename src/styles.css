@@ -179,12 +179,12 @@ a {
   margin-top: 1rem;
   font-weight: 700;
 }
-.hero__art {
-  display: grid;
-  place-items: center;
+.hero__art picture {
+  display: block;
 }
 .mascot {
   display: block;
+  margin-inline: auto;
   height: auto;
   /* The PNG has a white background; multiply keeps it seamless on paper. */
   mix-blend-mode: multiply;
