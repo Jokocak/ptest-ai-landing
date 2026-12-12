@@ -175,6 +175,7 @@ export const fit = {
     "The microphone is always recorded. Game audio is captured reliably only on Windows with Chrome or Edge, when the tester shares their entire screen with system audio.",
     "Recording is 720p at 15 frames per second. On a low-end PC the game may run a little worse while recording.",
     "A tester who says nothing gives the analysis little to work with, so the recorder reminds them to think aloud.",
+    "The recorder asks testers to wear headphones, because game sound picked up by the microphone makes the transcript less accurate.",
   ],
 };
 
