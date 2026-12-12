@@ -1,4 +1,6 @@
 :root {
+  /* The design is ink on white paper. Tell browsers not to auto-darken it. */
+  color-scheme: only light;
   --ink: #111111;
   --paper: #ffffff;
   --shade: #e9e9e9;
