@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   site,
   nav,
@@ -56,6 +56,9 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
 }
 
 function ReportPreview() {
+  const [active, setActive] = useState(0);
+  const current = report.markers[active];
+  const position = (current.seconds / report.sessionLength) * 100;
   return (
     <figure className="report" aria-labelledby="report-caption">
       <figcaption id="report-caption" className="report__label">
@@ -109,29 +112,50 @@ function ReportPreview() {
           </h3>
           <div className="session__grid">
             <div>
-              <div className="video" role="img" aria-label={report.timelineAlt}>
-                <span className="video__play" aria-hidden="true" />
+              {/* Decorative for screen readers: the marker buttons below do the same job. */}
+              <div className="video" aria-hidden="true">
+                <span className="video__play" />
                 <span className="video__label">{report.videoLabel}</span>
-                <div className="timeline" aria-hidden="true">
-                  {report.markers.map((m) => (
-                    <span
+                <span className="video__time">
+                  {current.at} / {report.sessionLengthLabel}
+                </span>
+                <div className="timeline">
+                  <span className="timeline__played" style={{ width: `${position}%` }} />
+                  {report.markers.map((m, i) => (
+                    <button
                       key={m.at}
-                      className={`timeline__dot marker--${m.kind}`}
+                      type="button"
+                      tabIndex={-1}
+                      className={`timeline__dot${i === active ? " is-active" : ""}`}
                       style={{ left: `${(m.seconds / report.sessionLength) * 100}%` }}
-                    />
+                      onClick={() => setActive(i)}
+                    >
+                      <span className={`marker--${m.kind}`} />
+                    </button>
                   ))}
                 </div>
               </div>
               <h4 className="report__h4">{report.markersHeading}</h4>
+              <p className="markers__hint">{report.markersHint}</p>
               <ul className="markers">
-                {report.markers.map((m) => (
-                  <li key={m.at} className="marker">
-                    <span className="marker__time">{m.at}</span>
-                    <span className={`marker__kind marker--${m.kind}`}>{markerLabels[m.kind]}</span>
-                    <span className="marker__note">{m.note}</span>
+                {report.markers.map((m, i) => (
+                  <li key={m.at}>
+                    <button
+                      type="button"
+                      className={`marker${i === active ? " is-active" : ""}`}
+                      aria-pressed={i === active}
+                      onClick={() => setActive(i)}
+                    >
+                      <span className="marker__time">{m.at}</span>
+                      <span className={`marker__kind marker--${m.kind}`}>{markerLabels[m.kind]}</span>
+                      <span className="marker__note">{m.note}</span>
+                    </button>
                   </li>
                 ))}
               </ul>
+              <p className="sr-only" aria-live="polite">
+                {report.jumpedTo} {current.at}
+              </p>
             </div>
             <div>
               <h4 className="report__h4">{report.surveyHeading}</h4>

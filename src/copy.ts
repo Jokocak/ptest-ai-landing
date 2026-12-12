@@ -116,10 +116,11 @@ export const report = {
   sessionHeading: "Session 2",
   sessionMeta: "Tester “mossy_kat” · 41 min",
   videoLabel: "Session video",
-  timelineAlt:
-    "Example timeline of a 41 minute session with four markers: confusion at 4:12, delight at 11:48, frustration at 31:05 and quit at 38:20.",
   sessionLength: 41 * 60,
   markersHeading: "Markers",
+  markersHint: "Select a marker. In the real report, the video jumps to that moment.",
+  sessionLengthLabel: "41:00",
+  jumpedTo: "Video at",
   markers: [
     { at: "04:12", seconds: 252, kind: "confusion", note: "Walks past the crafting bench twice, then asks where to get a key." },
     { at: "11:48", seconds: 708, kind: "delight", note: "Laughs on the first grappling hook swing." },
