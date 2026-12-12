@@ -72,8 +72,8 @@ export const whatYouGet = {
       body: "A short survey opens when recording stops. Each tester's answers sit beside their video, and a summary of the ratings sits with the themes.",
     },
     {
-      title: "Any spoken language",
-      body: "Testers may speak their own language. The transcript keeps it and the report is written in English.",
+      title: "Not only English",
+      body: "Testers can speak Spanish, French, German, Portuguese or Japanese as well as English. The report is written in English, and each quote is shown in the original language with the English translation beside it.",
     },
   ],
   footnote:
@@ -124,9 +124,21 @@ export const report = {
   markers: [
     { at: "04:12", seconds: 252, kind: "confusion", note: "Walks past the crafting bench twice, then asks where to get a key." },
     { at: "11:48", seconds: 708, kind: "delight", note: "Laughs on the first grappling hook swing." },
-    { at: "31:05", seconds: 1865, kind: "frustration", note: "Third death to the sweep attack; says the camera hid it." },
+    {
+      at: "31:05",
+      seconds: 1865,
+      kind: "frustration",
+      note: "Third death to the sweep attack; says the camera hid it.",
+      quote: { original: "¡Otra vez! La cámara no me deja ver el ataque.", english: "Again! The camera won't let me see the attack." },
+    },
     { at: "38:20", seconds: 2300, kind: "quit", note: "Stops playing during the boss fight." },
-  ] as { at: string; seconds: number; kind: MarkerKind; note: string }[],
+  ] as {
+    at: string;
+    seconds: number;
+    kind: MarkerKind;
+    note: string;
+    quote?: { original: string; english: string };
+  }[],
   surveyHeading: "Survey answers",
   survey: [
     { q: "What was the most confusing part?", a: "I didn't know I could craft the key." },

@@ -176,6 +176,12 @@ function ReportPreview() {
                           {markerLabels[m.kind]}
                         </span>
                         <span className="marker__note">{m.note}</span>
+                        {m.quote && (
+                          <span className="marker__quote">
+                            <span lang="es">“{m.quote.original}”</span>
+                            <span>“{m.quote.english}”</span>
+                          </span>
+                        )}
                       </button>
                     </li>
                   ))}

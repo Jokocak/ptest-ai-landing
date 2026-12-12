@@ -535,6 +535,21 @@ a {
   grid-column: 2;
   color: var(--muted);
 }
+.marker__quote {
+  grid-column: 2;
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.3rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+}
+.marker__quote span:first-child {
+  font-style: italic;
+}
+.marker__quote span:last-child {
+  color: var(--muted);
+}
 .marker--confusion {
   background: var(--accent);
   color: var(--ink);
