@@ -8,8 +8,9 @@ import {
   report,
   markerLabels,
   fit,
-  pilot,
+  pricing,
   privacy,
+  faq,
   form,
   footer,
 } from "./copy";
@@ -209,7 +210,7 @@ function ReportPreview() {
   );
 }
 
-function PilotForm() {
+function RequestForm() {
   const frame = useRef<HTMLIFrameElement>(null);
   const embedSrc = `https://tally.so/embed/${site.formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
 
@@ -263,7 +264,7 @@ export default function App() {
           <a className="wordmark" href="#top" aria-label={`${site.name} home`}>
             {site.name}
           </a>
-          <a className="btn btn--small" href="#pilot-form">
+          <a className="btn btn--small" href="#early-access">
             {nav.cta}
           </a>
         </div>
@@ -272,9 +273,18 @@ export default function App() {
       <main id="main">
         <section id="top" className="hero wrap" aria-labelledby="hero-heading">
           <div className="hero__text">
+            <p className="status">{hero.status}</p>
             <h1 id="hero-heading">{hero.headline}</h1>
             <p className="hero__sub">{hero.subline}</p>
-            <a className="btn" href="#pilot-form">
+            <dl className="terms">
+              {hero.terms.map((t) => (
+                <div key={t.label} className="terms__row">
+                  <dt>{t.label}</dt>
+                  <dd>{t.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <a className="btn" href="#early-access">
               {hero.cta}
             </a>
             <p className="hero__note">{hero.note}</p>
@@ -286,6 +296,7 @@ export default function App() {
 
         <section className="wrap section" aria-labelledby="how">
           <SectionHeading id="how">{how.heading}</SectionHeading>
+          <p className="section-note">{how.status}</p>
           <ol className="steps">
             {how.steps.map((s, i) => (
               <li key={s.title} className="card step">
@@ -346,33 +357,35 @@ export default function App() {
           </div>
         </section>
 
-        <section className="wrap section" aria-labelledby="pilot">
-          <SectionHeading id="pilot">{pilot.heading}</SectionHeading>
-          <div className="card pilot">
-            <p className="pilot__lead">
-              <mark>{pilot.lead}</mark>
-            </p>
-            <ul className="pilot__items">
-              {pilot.items.map((it) => (
-                <li key={it.label}>
-                  <strong>{it.big}</strong>
-                  <span>{it.label}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="muted pilot__note">{pilot.sessionNote}</p>
-            <div className="pilot__price">
-              <div>
-                <h3>{pilot.priceHeading}</h3>
-                <p className="pilot__amount">
-                  <strong>{pilot.price}</strong> {pilot.pricePeriod}
+        <section className="wrap section" aria-labelledby="pricing">
+          <SectionHeading id="pricing">{pricing.heading}</SectionHeading>
+          <p className="section-note">{pricing.status}</p>
+          <p className="lead">{pricing.lead}</p>
+          <ul className="plans">
+            {pricing.plans.map((plan) => (
+              <li
+                key={plan.name}
+                className={`card plan${plan.highlight ? " plan--highlight" : ""}`}
+              >
+                <h3 className="plan__name">{plan.name}</h3>
+                <p className="plan__price">
+                  {plan.price && <strong>{plan.price}</strong>}
+                  <span className={plan.price ? "" : "plan__tba"}>
+                    {plan.unit}
+                  </span>
                 </p>
-                <p className="muted">{pilot.priceNote}</p>
-              </div>
-              <a className="btn" href="#pilot-form">
-                {pilot.cta}
-              </a>
-            </div>
+                <p>{plan.body}</p>
+                {plan.note && <p className="plan__note">{plan.note}</p>}
+              </li>
+            ))}
+          </ul>
+          <div className="example">
+            <p>
+              <strong>{pricing.exampleLabel}</strong> {pricing.example}
+            </p>
+            <a className="btn" href="#early-access">
+              {pricing.cta}
+            </a>
           </div>
         </section>
 
@@ -389,8 +402,20 @@ export default function App() {
           </ul>
         </section>
 
+        <section className="wrap section" aria-labelledby="faq">
+          <SectionHeading id="faq">{faq.heading}</SectionHeading>
+          <div className="faq">
+            {faq.items.map((item) => (
+              <details key={item.q} className="faq__item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section
-          id="pilot-form"
+          id="early-access"
           className="wrap section"
           aria-labelledby="form-heading"
         >
@@ -406,7 +431,7 @@ export default function App() {
               </ul>
               <Mascot pose="standing" alt={form.mascotAlt} />
             </div>
-            <PilotForm />
+            <RequestForm />
           </div>
         </section>
       </main>
