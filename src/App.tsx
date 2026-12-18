@@ -427,6 +427,7 @@ export default function App() {
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </span>
           <a href={site.url}>{site.domain}</a>
+          <a href={footer.bookingUrl}>{footer.bookingLabel}</a>
         </div>
       </footer>
     </>

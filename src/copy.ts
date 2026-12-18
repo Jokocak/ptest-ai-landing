@@ -318,5 +318,7 @@ export const form = {
 
 export const footer = {
   contactLabel: "Contact",
+  bookingUrl: "https://meetings-na2.hubspot.com/james-kocak",
+  bookingLabel: "Book a 15-minute intro call",
   rights: "ptest",
 };
