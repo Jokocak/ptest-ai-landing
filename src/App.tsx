@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   site,
   nav,
@@ -14,12 +14,6 @@ import {
   form,
   footer,
 } from "./copy";
-
-declare global {
-  interface Window {
-    Tally?: { loadEmbeds: () => void };
-  }
-}
 
 function Mascot({
   pose,
@@ -211,35 +205,24 @@ function ReportPreview() {
 }
 
 function RequestForm() {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const embedSrc = `https://tally.so/embed/${site.formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
-
   useEffect(() => {
-    // Tally's small embed script resizes the iframe to fit the form.
-    // If it fails to load, fall back to a plain fixed-height iframe.
-    const fallback = () => {
-      if (frame.current && !frame.current.src) frame.current.src = embedSrc;
-    };
-    if (window.Tally) {
-      window.Tally.loadEmbeds();
-      return;
-    }
+    // Run the HubSpot loader after React has mounted its embed target.
+    const scriptId = "ptest-hubspot-form-loader";
+    if (document.getElementById(scriptId)) return;
     const script = document.createElement("script");
-    script.src = "https://tally.so/widgets/embed.js";
-    script.async = true;
-    script.onload = () =>
-      window.Tally ? window.Tally.loadEmbeds() : fallback();
-    script.onerror = fallback;
+    script.id = scriptId;
+    script.src = site.formEmbed.scriptUrl;
+    script.defer = true;
     document.body.appendChild(script);
-  }, [embedSrc]);
+  }, []);
 
   return (
     <div className="form-card">
-      <iframe
-        ref={frame}
-        data-tally-src={embedSrc}
-        title={form.iframeTitle}
-        loading="lazy"
+      <div
+        className="hs-form-frame"
+        data-region={site.formEmbed.region}
+        data-form-id={site.formEmbed.formId}
+        data-portal-id={site.formEmbed.portalId}
       />
       <p className="form-card__fallback">
         {form.fallback}{" "}

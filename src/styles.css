@@ -825,12 +825,6 @@ a {
   padding: 1.2rem 1.2rem 1rem;
   min-width: 0;
 }
-.form-card iframe {
-  display: block;
-  width: 100%;
-  min-height: 620px;
-  border: 0;
-}
 .form-card__fallback {
   font-size: 0.92rem;
   color: var(--muted);

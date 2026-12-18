@@ -20,9 +20,14 @@ export const site = {
   url: "https://getptest.com",
   // TODO: replace with the real contact address.
   contactEmail: "hello@getptest.com",
-  // Tally form that receives early access requests.
-  formId: "X5eEJj",
-  formUrl: "https://tally.so/r/X5eEJj",
+  // Published HubSpot form and standalone fallback for early access requests.
+  formEmbed: {
+    scriptUrl: "https://js-na2.hsforms.net/forms/embed/248425422.js",
+    region: "na2",
+    portalId: "248425422",
+    formId: "9cf5a859-69f6-479e-b351-adc05225d572",
+  },
+  formUrl: "https://43wma6.share-na2.hsforms.com/2nPWoWWn2R56zUa3AUiXVcg",
 };
 
 export const nav = {
@@ -306,7 +311,6 @@ export const form = {
     "About $15 per hour of footage analyzed",
     "Packs and an optional Studio plan for lower hourly rates",
   ],
-  iframeTitle: "Early access request form",
   fallback: "Form not loading?",
   fallbackLink: "Open it in a new tab",
   mascotAlt: "",
